@@ -186,6 +186,16 @@ Find `opengl32sw.dll`, copy to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\b
 set QT_OPENGL=desktop
 ```
 
+### Uninstall
+The following is required but be careful not to remove if required for other software on your computer:
+1. Librecad_3 repository (`C:\source\repos\LibreCAD_3`)
+1. libdxfrw repository and install (`C:\source\repos\libdxfrw`)
+1. conan (`C:\Users\User\.conan`)
+1. python may have been installed to install conan
+1. qt
+1. Visual Studio
+1. environment variables
+
 # Manual installation
 ## Dependencies 
 
