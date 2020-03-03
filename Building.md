@@ -123,7 +123,7 @@ Note the folder where it was installed (eg: `C:\Source\Repos\libdxfrw\out\instal
 ## Clone Librecad_3 repository
 **Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
 
-Navigate to the Repos folder as used for libdxfrw, create a `Librecad_3` folder and navigate to it. [Fairly sure git is installed with VS]: 
+Navigate to the Repos folder as used for libdxfrw [Fairly sure git is installed with Visual Studio].: 
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 ```
