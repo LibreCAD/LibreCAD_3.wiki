@@ -115,8 +115,8 @@ Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community
 ## libdxfrw
 Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone
 
-- Build, Build all
-- Install DXFRW
+- Build > Build all
+- Build > Install DXFRW
 
 Note the folder where it was installed (eg: `C:\Source\Repos\libdxfrw\out\install\x64-Debug`)
 
