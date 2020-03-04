@@ -158,7 +158,12 @@ set QTDIR=C:\Qt\5.14.1\msvc2017_64
 set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
 ```
 
-Add to the PATH environment variable the Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`).
+Add to the PATH environment variable folders for Qt bin, libdxfrw and LibreCAD_3 lib:
+```
+C:\Qt\5.14.1\msvc2017_64\bin
+C:\source\repos\libdxfrw\out\build\x64-Debug
+C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib
+```
 
 ### Visual Studio CMake
 
@@ -174,9 +179,8 @@ CMake command arguments, adapting to your configuration:
 -DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
 ```
 
-Run in Visual Studio by clicking green play button.  
 When CMake detects Conan it should set GLEW_ROOT.  
-If _dll not found errors_ are generated copy dlls to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin` as a workaround.
+Run in Visual Studio by clicking green play button.  
 
 ### OpenGL
 Some old graphics cards need OpenGL configuration:
