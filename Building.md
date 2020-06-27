@@ -22,7 +22,7 @@ git clone https://github.com/LibreCAD/libdxfrw
 cd libdxfrw
 mkdir release
 cd release
-cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON ..
 make
 sudo make install
 ```
