@@ -10,7 +10,7 @@ Required libraries
 4) git
 5) Google test
 6) Eigen 3
-7) Lua >= 5.2
+7) Lua >= 5.2 and <= 5.3.5
 8) Curl
 9) Boost
 10) LibDxfRW (building instructions follow)
