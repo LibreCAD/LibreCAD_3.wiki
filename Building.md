@@ -90,14 +90,11 @@ Ubuntu/Mint
 ===========
 
 ```
-apt-get install qttools5-dev qttools5-dev-tools libqt5opengl5-dev liblua5.2-dev git g++ gcc-4.8 libcairo2-dev libpango-1.0-0 libpango1.0-dev libboost-all-dev libqt5svg5 libgtest-dev libeigen3-dev libcurl4-gnutls-dev libgtk-3-dev
+apt-get install qttools5-dev qttools5-dev-tools libqt5opengl5-dev liblua5.2-dev git g++ libcairo2-dev libpango-1.0-0 libpango1.0-dev libboost-all-dev libqt5svg5 libgtest-dev libeigen3-dev libcurl4-gnutls-dev libgtk-3-dev libglew-dev
 ```
 
 You need to compile Google Test in /usr/src/gtest/ and move the libraries in /usr/lib/
 
-### Ubuntu 14.xx
-GCC version from Ubuntu 14 doesn't support C++14. You need to install GCC 4.9.
-http://askubuntu.com/a/456849
 
 Windows
 =======
