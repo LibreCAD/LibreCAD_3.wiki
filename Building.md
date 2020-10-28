@@ -41,7 +41,7 @@ mkdir build
 cd build
 cmake .. (for a release you would use cmake -DCMAKE_BUILD_TYPE=Release ..)
 make -j 4
-./lcUI/librecad
+./build/bin/librecad
 ```
 
 OSX MacPorts
