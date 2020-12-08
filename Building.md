@@ -235,6 +235,9 @@ Open it as a folder in Visual Studio:
 
 Note the folder where it was installed (ex: `C:\Users\...\libdxfrw\out\install\x64-Debug`)
 
+### rapidjson
+rapidjson is a header-only library. Download the latest release from https://github.com/Tencent/rapidjson/releases/tag/v1.1.0 and unzip it to your disk.
+
 ## LibreCAD
 Open project as folder in Visual Studio
 
