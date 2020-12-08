@@ -14,6 +14,7 @@ Required libraries
 8) Curl
 9) Boost
 10) LibDxfRW (building instructions follow)
+11) rapidjson
 
 LibDxfRW
 --------
