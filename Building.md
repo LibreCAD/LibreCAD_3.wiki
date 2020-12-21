@@ -34,6 +34,8 @@ LibreCAD
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 
+cd LibreCAD_3
+
 git submodule init
 
 git submodule update --recursive --remote
@@ -42,7 +44,7 @@ mkdir build
 cd build
 cmake .. (for a release you would use cmake -DCMAKE_BUILD_TYPE=Release ..)
 make -j 4
-./build/bin/librecad
+./bin/librecad
 ```
 
 OSX MacPorts
