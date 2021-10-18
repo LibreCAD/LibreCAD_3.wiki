@@ -231,7 +231,7 @@ The `GLEW_ROOT` environment variable (in Windows) should be set to where the arc
 ## Libdxfrw
 Clone libdxfrw repository:
 ```
-git clone https://github.com/LibreCAD/libdxfrw
+git clone --branch LibreCAD_3 https://github.com/LibreCAD/libdxfrw
 ```
 Open it as a folder in Visual Studio:
 - Build all
