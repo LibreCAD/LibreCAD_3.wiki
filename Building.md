@@ -13,7 +13,7 @@ Required libraries
 7) Lua >= 5.2 and <= 5.3.5
 8) Curl
 9) Boost
-10) LibDxfRW (building instructions follow)
+10) LibDxfRW (Branch **LibreCAD_3**, building instructions follow)
 11) rapidjson
 12) libglfw3
 13) libglm
@@ -21,7 +21,7 @@ Required libraries
 LibDxfRW
 --------
 ```
-git clone https://github.com/LibreCAD/libdxfrw
+git clone --branch LibreCAD_3 https://github.com/LibreCAD/libdxfrw
 cd libdxfrw
 mkdir release
 cd release
@@ -115,7 +115,7 @@ Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community
 - Windows SDK
 
 ## libdxfrw
-Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone
+Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone, Checkout branch **LibreCAD_3**
 
 - Build > Build all
 - Build > Install DXFRW
