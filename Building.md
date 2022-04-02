@@ -114,14 +114,6 @@ Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community
 - CMake for Windows
 - Windows SDK
 
-## libdxfrw
-Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone, Checkout branch **LibreCAD_3**
-
-- Build > Build all
-- Build > Install DXFRW
-
-Note the folder where it was installed (eg: `C:\Source\Repos\libdxfrw\out\install\x64-Debug`)
-
 ## Clone Librecad_3 repository
 **Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
 
@@ -158,7 +150,6 @@ set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
 Add to the PATH environment variable folders for Qt bin, libdxfrw and LibreCAD_3 lib:
 ```
 C:\Qt\5.14.1\msvc2017_64\bin
-C:\source\repos\libdxfrw\out\build\x64-Debug
 C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib
 ```
 
@@ -172,7 +163,6 @@ Configuration type: ```RelWithDebInfo``` (Debug won't work as Conan libraries ar
 
 CMake command arguments, adapting to your configuration:
 ```
--DLIBDXFRW_PATH=C:\Source\Repos\libdxfrw\out\install\x64-Debug 
 -DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
 ```
 
