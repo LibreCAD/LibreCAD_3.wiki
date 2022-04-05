@@ -109,10 +109,12 @@ Windows
 All command lines are run in a terminal. Navigate to the folder in Explorer, on the address bar enter `cmd`, run command(s) then close the terminal by entering `exit`.
 
 ## Visual Studio
-Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community edition with:
+Install [Visual Studio 2019](https://visualstudio.microsoft.com/vs/older-downloads/) Community edition.
+You can choose `Desktop development with C++` Workload or only install the following individual components:
 - C++
 - CMake for Windows
 - Windows SDK
+
 
 ## Clone Librecad_3 repository
 **Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
@@ -132,24 +134,35 @@ Download and install the dependencies. Navigate to the `LibreCAD_3` folder, crea
 ```
 conan install ..
 ```
+If you get an error installing it may be because conan has not picked Visual Studio 2019's compiler and instead used a newer one. In this case you can set a default compiler version with:
+```
+conan profile update settings.compiler.version=16  default
+```
+It needs to have a default profile to work, which is automatically created when trying to install. 
 
 ## Qt
-Download and install Qt (open source version) from https://www.qt.io/download. You must select at least one version of Qt for the MSVC compiler and the correct architecture.
+Download and install Qt5 (open source version) from https://www.qt.io/download-qt-installer?. Qt is very large and by default the installer may select a lot of components that we don't need in `Select Components`. You must select at least one version of Qt for the MSVC compiler and the correct architecture, for example: `Qt 5.12.2` which is a Qt5 version.
 
 ## Configuration
 ### Set Computer's Environment
-Control Panel > System and Security > System > Advanced system settings  
-Advanced > Environment Variables
+Go to `Control Panel > System and Security > System > Advanced system settings  
+Advanced > Environment Variables` or search in the bottom left windows icon for `Edit the system environment variables`
 
-Set QT Environment
+#### User variables
+
+In this window that just opened you want to Set QT Environment. Press the `New...` button in the upper half and add `QTDIR` as Variable name and `C:\Qt\5.15.2\msvc2019_64` as Variable value. Variable value may differ depending on where and what version of Qt you have installed.
+
+Also set `QT_QPA_PLATFORM_PLUGIN_PATH` as Variable name and `%QTDIR%\plugins\platforms\` as Variable value. 
 ```
-set QTDIR=C:\Qt\5.14.1\msvc2017_64
+set QTDIR=C:\Qt\5.15.2\msvc2019_64
 set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
 ```
+#### Path variables
+Now you will need to add PATH environment variable folders for Qt bin, libdxfrw and LibreCAD_3 lib.
+This time you'll have to search for `Path` at the left side of the top part of the window. Once you've found it double-click on it. In this new window you will have to click on an empty space and add `C:\Qt\5.15.2\msvc2019_64` and click in the next empty space and add `C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib`
 
-Add to the PATH environment variable folders for Qt bin, libdxfrw and LibreCAD_3 lib:
 ```
-C:\Qt\5.14.1\msvc2017_64\bin
+C:\Qt\5.15.2\msvc2019_64
 C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib
 ```
 
@@ -163,11 +176,11 @@ Configuration type: ```RelWithDebInfo``` (Debug won't work as Conan libraries ar
 
 CMake command arguments, adapting to your configuration:
 ```
--DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
+-DCMAKE_PREFIX_PATH=C:\Qt\5.15.2\msvc2019_64\lib\cmake
 ```
 
 When CMake detects Conan it should set GLEW_ROOT.  
-Run in Visual Studio by clicking green play button.  
+Run in Visual Studio by clicking green play button. You have to choose `librecad.exe(bin\librecad.exe)`  
 
 ### OpenGL
 Some old graphics cards need OpenGL configuration:
