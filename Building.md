@@ -104,11 +104,14 @@ You need to compile Google Test in /usr/src/gtest/ and move the libraries in /us
 Windows
 =======
 
-**Note:** This process will use conan to download the dependencies. Also it will use Visual Studio to build the project. Qt libraries are needed for its building. Chocolatey commands need the cmd with administrative priviledges. 
+**Note:** This process will use Conan to download the dependencies. Also, it will use Visual Studio to build the project. Qt libraries are needed for its building. Chocolatey commands need the cmd with administrative privileges. 
 
-We recomend installing everything in an empty directory, so you can copypaste the movements between directories and using the same elevated cmd unless stated otherwhise in the concrete instruction. There are parts where you can choose whether to install it in a Comand Line Interface of a Graphical User Interface.
+We recommend installing everything in an empty directory, so you can copypaste the movements between directories and use the same elevated cmd unless stated otherwise in the concrete instruction.
 
-The following batch script(**has to be used in a cmd with administrator,not clicked from folder explorer. Create an empty folder and move there with cd before calling it**) should be able to do all steps other than "Visual Studio CMake" aka building the project with Visual's studio gui. We recommend looking below in order to understand it and be able to modify it for what you need(for example, **you must create a QT account and add it to the script**):
+There are steps below where you can install applications in CLI (with a cmd) or you can get it using the official installer of the application on their official website. The last step must be tone in GUI (I have not found a way to build the project without it).
+
+The following batch script(**has to be used in a cmd with administrator privileges, not clicked from File explorer. Create an empty folder create there the .bat and move there with cd before calling it**) should be able to do all steps other than "Visual Studio CMake" aka building the project with Visual's studio GUI. We recommend looking below to understand it and be able to modify it for what you need(for example, **you must create a QT account and add it to the script**):
+
 ```bat
 REM This script has to be used in an elevated cmd
 
@@ -126,10 +129,10 @@ REM Install VisualStudio with all the needed components
 
 choco install visualstudio2019community --package-parameters='"--add Microsoft.VisualStudio.Component.VC.CMake.Project Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.Windows10SDK.19041"'
 
-REM Install Python for pip and use pip for conan
+REM Install Python for pip and use pip for Conan
 
 choco install python
-pip install conan
+pip install Conan
 
 choco feature disable -n=allowGlobalConfirmation &::Enabling again confirmation prompts
 
@@ -138,7 +141,7 @@ REM Cloning repository
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 cd LibreCAD_3
 
-REM Creating and moving to conan dir. If fail, modify profile compiler version and try again
+REM Creating and moving to Conan dir. If it fails, modify the profile compiler version and try again
 
 mkdir conan
 cd conan
@@ -154,7 +157,7 @@ cd ..\..
 curl -O https://d13lb3tujbc8s0.cloudfront.net/onlineinstallers/qt-unified-windows-x86-4.3.0-1-online.exe
 mkdir Qt
 
-::These arguments will have to be added and specified below since license needs a Qt account.
+:: These arguments will have to be added and specified below since the license needs a Qt account.
 ::--email <email> --password <password>
 REM Installing qt5
 
@@ -166,24 +169,26 @@ qt-unified-windows-x86-4.3.0-1-online.exe ^
   --confirm-command install ^
   qt.qt5.5152.win64_msvc2019_64
 
-::dirs should be dictated to the user or hardcoded as relative paths
+:: directories should be dictated to the user or hardcoded as relative paths
 
 REM Adding new env Variables and PATH appends
 setx QTDIR "%cd%\Qt\5.15.2\msvc2019_64" & setx QT_QPA_PLATFORM_PLUGIN_PATH "%QTDIR%\plugins\platforms\"
 
-::Here can't use setx since if path is long, it will be truncated, therefore, powershell
-:: %cd%\Qt\5.15.2\msvc2019_64\bin is not in the wiki, i had to add it so it detected Qt5Widgets.dll
+:: Here can't use setx since if PATH is long, it will be truncated, therefore, Powershell
+:: %cd%\Qt\5.15.2\msvc2019_64\bin is not in the wiki, I had to add it so it detected Qt5Widgets.dll
 
 Powershell.exe -Command "[Environment]::SetEnvironmentVariable('Path', $env:Path + ';%cd%\Qt\5.15.2\msvc2019_64;%cd%\LibreCAD_3\out\build\x64-Debug\lib;%cd%\Qt\5.15.2\msvc2019_64\bin', 'User')"
 
-:: Modify CMakeSettings Doasn't work
+:: Modify CMakeSettings Doesn't work
 ::copy /y CMakeSettings.json LibreCAD_3\CMakeSettings.json
 REM Last step is not Automatic, Please Visit https://github.com/LibreCAD/LibreCAD_3/wiki/Building#visual-studio-cmake
 
 ```
-
+If you have any error using this script, please check that the QT5 URL from where we get the installer still works, [that Chocolatey installation has not changed](https://chocolatey.org/install) or that you remembered to add your QT mail account and QT password to QT installer arguments.
 
 ## Chocolatey
+
+Chocolatey is recommended you can install most dependencies easier in a Command Line Interface, but you can skip this step and install everything from their official pages or other package managers. Just remember to add them to PATH ( or to be able to open folders as projects in Visual Studio )
 
 ### Cli
 You will use [Chocolatey](https://chocolatey.org/) to install Python, Git and Visual Studio 2019 with Cmake, WindowsSDK and MSVC. Feel free to skip it if you already have them.
@@ -196,7 +201,7 @@ Open cmd as administrator and write
 ## Python and Connan
 
 ### Cli
-You will need python to install conan with pip, if you have chocolatey you can use:
+You will need python to install Conan with pip, if you have chocolatey you can use:
 ```choco install python```
 
 ### Gui
@@ -208,7 +213,7 @@ Else you can install it in [Python Downloads](https://www.python.org/downloads/)
 You will need Git to get LibreCAD3's source code, same as python you can use chocolatey:
 ```choco install git```
 ### Gui
-Or get it from [Windows git downloads](https://git-scm.com/download/win). Remember to also add it to  PATH in installer.
+Or get it from [Windows git downloads](https://git-scm.com/download/win). Remember to also add it to  PATH in the installer.
 
 ## Visual Studio
 ### Cli
@@ -237,11 +242,12 @@ Conan is a package manager providing C++ dependencies compatible with Windows an
 
 Use pip (which comes with python) to install Conan:
 ```pip install conan```
+### Gui
 Else you can download and install [Conan here](https://conan.io/downloads.html).
 
 ## Dependencies
 ### Cli
-Download and install the dependencies. Navigate to the `LibreCAD_3` folder, create a `conan` folder and navigate to it. Conan can fail to get the right compiler, so the following command will change its default compiler and try again if it fails:
+Download and install the dependencies. Move to the `LibreCAD_3` folder if you are not there and create a `Conan` folder and move inside. Conan can fail to get the right compiler, so the following command will change its default compiler and try again if it fails:
 ```
 mkdir conan
 cd conan
@@ -253,9 +259,9 @@ conan install ..
 ```
 
 ## Qt
-For Qt you will need to create an account in order to use their opensource program. You can do it [here](https://login.qt.io/register).
+For Qt, you will need to create an account to use their open-source program. You can do it [here](https://login.qt.io/register).
 
-You will move outside of LibreCAD folder and get QT installer.
+You will move outside of the LibreCAD folder and get the QT installer.
 
 ### Cli
 
@@ -275,31 +281,31 @@ qt-unified-windows-x86-4.3.0-1-online.exe ^
   qt.qt5.5152.win64_msvc2019_64 
 ```
 ### Gui
-Else you can download and install Qt5 (open source version) from https://www.qt.io/download-qt-installer?. Qt is very large and by default the installer may select a lot of components that we don't need in `Select Components`. You must select at least one version of Qt for the MSVC compiler and the correct architecture, for example: `Qt 5.12.2` which is a Qt5 version.
+Else you can download and install Qt5 (open source version) from https://www.qt.io/download-qt-installer?. Qt is very large and by default, the installer may select a lot of components that we don't need in `Select Components`. You must select at least one version of Qt for the MSVC compiler and the correct architecture, for example: `Qt 5.12.2` which is a Qt5 version.
 
 ## Adding PATH and other variables to the system
 ### Cli
-If you have not moved and are still in the **root directory(just outside Librecad3 folder or Qt)** you can use this comand to add those User variables. For PATH appends we will call powershell(using setx will truncate the PATH if its long):
+If you have not moved and are still in the **root directory(just outside Librecad3 folder or Qt)** you can use this command to add those User variables. For PATH appends we will call PowerShell(using setx will truncate the PATH if it's long):
 ```
 setx QTDIR "%cd%\Qt\5.15.2\msvc2019_64" & setx QT_QPA_PLATFORM_PLUGIN_PATH "%QTDIR%\plugins\platforms\"
 Powershell.exe -Command "[Environment]::SetEnvironmentVariable('Path', $env:Path + ';%cd%\Qt\5.15.2\msvc2019_64;%cd%\LibreCAD_3\out\build\x64-Debug\lib;', 'User')"
 ```
-Adding %cd%\Qt\5.15.2\msvc2019_64\bin was necessary for me using the CLI installation, though not using gui. I guess Qt gui adds it to the path automatically.
+Adding %cd%\Qt\5.15.2\msvc2019_64\bin was necessary for me using the CLI installation, though not using GUI. I guess Qt GUI adds it to the path automatically.
 ### Gui
 Go to `Control Panel > System and Security > System > Advanced system settings  
 Advanced > Environment Variables` or search in the bottom left windows icon for `Edit the system environment variables`
 
-In this window that just opened you want to Set QT Environment. Press the `New...` button in the upper half and add `QTDIR` as Variable name and `C:\Qt\5.15.2\msvc2019_64` as Variable value. Variable value may differ depending on where and what version of Qt you have installed.
+In this window that just opened you want to Set QT Environment. Press the `New...` button in the upper half and add `QTDIR` as Variable name and `C:\Qt\5.15.2\msvc2019_64` as Variable value. The variable value may differ depending on where and what version of Qt you have installed.
 
 Also set `QT_QPA_PLATFORM_PLUGIN_PATH` as Variable name and `%QTDIR%\plugins\platforms\` as Variable value. 
 
 Now you will need to add PATH environment variable folders for Qt bin, libdxfrw and LibreCAD_3 lib.
-This time you'll have to search for `Path` at the left side of the top part of the window. Once you've found it double-click on it. In this new window you will have to click on an empty space and add `C:\Qt\5.15.2\msvc2019_64` and click in the next empty space and add `C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib`
+This time you'll have to search for `Path` on the left side of the top part of the window. Once you've found it double-click on it. In this new window, you will have to click on a space and add `C:\Qt\5.15.2\msvc2019_64` and click in the next space and add `C:\source\repos\LibreCAD_3\out\build\x64-Debug\lib`
 
 ## Visual Studio CMake
 For this last step is needed to use the Gui
 ### Gui
-Open project in Visual Studio and configure CMake settings under Project > CMake settings
+Open the project in Visual Studio and configure CMake settings under Project > CMake settings
 
 Configuration name: ```x64-Debug```
 
@@ -311,7 +317,8 @@ CMake command arguments, adapting to your configuration:
 ```
 
 When CMake detects Conan it should set GLEW_ROOT.  
-Run in Visual Studio by clicking green play button. You have to choose `librecad.exe(bin\librecad.exe)`  
+Run in Visual Studio by clicking the green play button. You have to choose `librecad.exe(bin\librecad.exe)`  
+
 
 ### OpenGL
 Some old graphics cards need OpenGL configuration:
@@ -324,7 +331,6 @@ set QT_OPENGL=desktop
 ### Uninstall
 The following is required but be careful not to remove if required for other software on your computer:
 1. Librecad_3 repository (`C:\source\repos\LibreCAD_3`)
-1. libdxfrw repository and install (`C:\source\repos\libdxfrw`)
 1. conan (`C:\Users\User\.conan`)
 1. python may have been installed to install conan
 1. qt
