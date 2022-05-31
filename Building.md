@@ -199,7 +199,7 @@ If you have any error using this script, please check that the QT5 URL from wher
 
 Chocolatey is recommended. You can install most dependencies easier in a Command Line Interface, but you can skip this step and install everything from their official pages or other package managers. Just remember to add them to `PATH` (or to be able to open folders as projects in Visual Studio).
 
-### Cli
+### CLI
 You will use [Chocolatey](https://chocolatey.org) to install Python, Git, and Visual Studio 2019 with Cmake, WindowsSDK, and MSVC. Feel free to skip it if you already have them.
 
 Open `cmd` as administrator and write:
@@ -332,7 +332,7 @@ Powershell.exe -Command "[Environment]::SetEnvironmentVariable('Path', $env:Path
 Adding `%cd%\Qt\5.15.2\msvc2019_64\bin` was necessary for me using the CLI installation, though not using GUI. I guess Qt GUI adds it to the path automatically.
 
 ### Gui
-Go to **Control Panel ▶ System and Security ▶ System ▶ Advanced system settings ▶ Advanced > Environment Variables**, or search in the bottom left windows icon for **Edit the system environment variables**.
+Go to **Control Panel ▶ System and Security ▶ System ▶ Advanced system settings ▶ Advanced ▶ Environment Variables**, or search in the bottom left windows icon for **Edit the system environment variables**.
 
 In this window that just opened, you want to Set QT Environment. Press the **New...** button in the upper half and add `QTDIR` as Variable name and `C:\Qt\5.15.2\msvc2019_64` as Variable value. (The variable value may differ, depending on where and what version of Qt you have installed.)
 
@@ -344,10 +344,10 @@ This time you’ll have to search for `Path` on the left side of the top part of
 
 ## Visual Studio CMake
 
-For this last step,  you need to use the Gui.
+For this last step,  you need to use the GUI.
 
-### Gui
-Open the project in Visual Studio and configure `CMake` settings under **Project > CMake** settings
+### GUI
+Open the project in Visual Studio and configure `CMake` settings under **Project ▶ CMake** settings
 
 Configuration name: ```x64-Debug```
 
@@ -374,7 +374,7 @@ set QT_OPENGL=desktop
 ```
 
 ### Uninstall
-The following is required but be careful not to remove if required for other software on your computer:
+The following is required, but be careful not to remove if required for other software on your computer:
 
 1. Librecad_3 repository (`C:\source\repos\LibreCAD_3`)
 1. conan (`C:\Users\User\.conan`)
@@ -445,7 +445,7 @@ Then unzip it to your disk.
 ## LibreCAD
 **Open project as folder** in Visual Studio.
 
-In `Project > CMake Settings`, set the following `CMake` options, after adapting the paths to your environment:
+In `Project ▶ CMake Settings`, set the following `CMake` options, after adapting the paths to your environment:
 
 ```
 -DBoost_ADDITIONAL_VERSIONS=1.71.0 
