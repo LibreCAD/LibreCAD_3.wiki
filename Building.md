@@ -373,6 +373,8 @@ Find `opengl32sw.dll`, copy to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\b
 set QT_OPENGL=desktop
 ```
 
+If you still have errors, try downloading [ an OpenGL library distributor ](https://github.com/pal1000/mesa-dist-win). You can use their script "perappdeploy", which will deploy all the needed openGL libraries to LibreCAD's bin folder.
+
 ### Uninstall
 The following is required, but be careful not to remove if required for other software on your computer:
 
