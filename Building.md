@@ -10,7 +10,7 @@ Required libraries
 4) git
 5) Google test
 6) Eigen 3
-7) Lua >= 5.2 and <= 5.3.5
+7) Lua >= 5.3 and <= 5.3.5
 8) Curl
 9) Boost
 10) LibDxfRW (Branch **`LibreCAD_3`**; building instructions follow)
@@ -102,7 +102,7 @@ Debian/Ubuntu/Mint
 ===========
 
 ```
-apt-get install qttools5-dev qttools5-dev-tools libqt5opengl5-dev liblua5.2-dev git g++ libcairo2-dev libpango-1.0-0 libpango1.0-dev libboost-dev libboost-log-dev libboost-program-options-dev libqt5svg5-dev libgtest-dev libeigen3-dev libcurl4-gnutls-dev libgtk-3-dev libglew-dev rapidjson-dev libbz2-dev libglfw3-dev libglm-dev
+apt-get install qttools5-dev qttools5-dev-tools libqt5opengl5-dev liblua5.3-dev git g++ libcairo2-dev libpango-1.0-0 libpango1.0-dev libboost-dev libboost-log-dev libboost-program-options-dev libqt5svg5-dev libgtest-dev libeigen3-dev libcurl4-gnutls-dev libgtk-3-dev libglew-dev rapidjson-dev libbz2-dev libglfw3-dev libglm-dev
 ```
 
 You need to compile Google Test in `/usr/src/gtest` and move the libraries in `/usr/lib`
